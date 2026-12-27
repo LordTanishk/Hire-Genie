@@ -1,0 +1,15 @@
+{
+  "name": "hiregenie-monorepo",
+  "version": "1.0.0",
+  "description": "Safe integration of GSD, Ralph, and UI/UX",
+  "scripts": {
+    "ralph": "bash ./scripts/ralph.sh",
+    "dev": "concurrently \"cd client && npm run dev\" \"cd server && npm run dev\"",
+    "install-all": "cd client && npm install && cd ../server && npm install",
+    "gsd-map": "npx get-shit-done-cc /gsd-map-codebase",
+    "gsd-new": "npx get-shit-done-cc /gsd-new-project"
+  },
+  "devDependencies": {
+    "concurrently": "^8.2.2"
+  }
+}

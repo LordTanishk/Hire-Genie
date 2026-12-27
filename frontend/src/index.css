@@ -1,0 +1,192 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: 'Inter', system-ui, sans-serif;
+
+  /* ── Brand Palette (Indigo) ─────────────────────────────────────────── */
+  --color-brand-50:  #eef2ff;
+  --color-brand-100: #e0e7ff;
+  --color-brand-200: #c7d2fe;
+  --color-brand-300: #a5b4fc;
+  --color-brand-400: #818cf8;
+  --color-brand-500: #6366f1;
+  --color-brand-600: #4f46e5;
+  --color-brand-700: #4338ca;
+  --color-brand-800: #3730a3;
+  --color-brand-900: #312e81;
+
+  /* ── Surface System ─────────────────────────────────────────────────── */
+  --color-surface-base:   #0A0A0F;
+  --color-surface-card:   #111118;
+  --color-surface-raised: #16161f;
+  --color-surface-border: rgba(255, 255, 255, 0.07);
+
+  /* ── Semantic Text ──────────────────────────────────────────────────── */
+  --color-text-primary: #F1F5F9;
+  --color-text-muted:   #64748B;
+  --color-text-faint:   #334155;
+
+  /* ── Status Colors ──────────────────────────────────────────────────── */
+  --color-success:  #10b981;
+  --color-warning:  #f59e0b;
+  --color-danger:   #ef4444;
+  --color-info:     #3b82f6;
+
+  /* ── Clean Animations (no bounce, no flash) ─────────────────────────── */
+  --animate-fade-in:  fadeIn 0.25s ease-out;
+  --animate-slide-up: slideUp 0.3s ease-out;
+
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to   { opacity: 1; }
+  }
+  @keyframes slideUp {
+    from { opacity: 0; transform: translateY(10px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes scoreRing {
+    from { stroke-dashoffset: 283; }
+    to   { stroke-dashoffset: var(--ring-offset); }
+  }
+}
+
+@layer base {
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { font-family: var(--font-sans); font-size: 16px; }
+
+  body {
+    background-color: #0A0A0F;
+    color: #F1F5F9;
+    -webkit-font-smoothing: antialiased;
+    min-height: 100vh;
+  }
+
+  /* Minimal scrollbar */
+  ::-webkit-scrollbar { width: 4px; height: 4px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb { background: #334155; border-radius: 99px; }
+
+  a { color: inherit; text-decoration: none; }
+}
+
+@layer components {
+  /* ── Cards ──────────────────────────────────────────────────────────── */
+  .card {
+    background-color: #111118;
+    border: 1px solid rgba(255, 255, 255, 0.07);
+    border-radius: 12px;
+    padding: 24px;
+  }
+  .card-sm {
+    background-color: #111118;
+    border: 1px solid rgba(255, 255, 255, 0.07);
+    border-radius: 10px;
+    padding: 16px;
+  }
+  /* Keep card-glass as alias for legacy compatibility */
+  .card-glass {
+    background-color: #111118;
+    border: 1px solid rgba(255, 255, 255, 0.07);
+    border-radius: 12px;
+    padding: 24px;
+  }
+
+  /* ── Buttons ────────────────────────────────────────────────────────── */
+  .btn-primary {
+    @apply bg-brand-500 hover:bg-brand-600 text-white font-semibold px-5 py-2.5 rounded-lg transition-colors duration-150 active:scale-95 disabled:opacity-40 disabled:cursor-not-allowed;
+    font-size: 0.9rem;
+  }
+  .btn-secondary {
+    background-color: #16161f;
+    border: 1px solid rgba(255, 255, 255, 0.07);
+    color: #94a3b8;
+    font-weight: 500;
+    padding: 10px 20px;
+    border-radius: 8px;
+    transition: border-color 0.15s, color 0.15s;
+    font-size: 0.9rem;
+    cursor: pointer;
+  }
+  .btn-secondary:hover {
+    border-color: rgba(255, 255, 255, 0.15);
+    color: #F1F5F9;
+  }
+  .btn-ghost {
+    color: #64748B;
+    font-weight: 500;
+    padding: 8px 16px;
+    border-radius: 8px;
+    transition: color 0.15s, background-color 0.15s;
+    font-size: 0.9rem;
+    cursor: pointer;
+    background: transparent;
+    border: none;
+  }
+  .btn-ghost:hover { color: #F1F5F9; background-color: rgba(255,255,255,0.04); }
+
+  /* ── Form Inputs ────────────────────────────────────────────────────── */
+  .input {
+    width: 100%;
+    background-color: #111118;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 8px;
+    padding: 10px 14px;
+    color: #F1F5F9;
+    font-size: 0.9rem;
+    outline: none;
+    transition: border-color 0.15s;
+  }
+  .input::placeholder { color: #334155; }
+  .input:focus { border-color: #6366f1; }
+
+  /* ── Badges ─────────────────────────────────────────────────────────── */
+  .badge        { display: inline-flex; align-items: center; gap: 6px; padding: 3px 10px; border-radius: 99px; font-size: 0.75rem; font-weight: 600; }
+  .badge-brand  { background: rgba(99,102,241,0.12); color: #818cf8; }
+  .badge-green  { background: rgba(16,185,129,0.12); color: #10b981; }
+  .badge-yellow { background: rgba(245,158,11,0.12); color: #f59e0b; }
+  .badge-red    { background: rgba(239,68,68,0.12);  color: #ef4444; }
+  .badge-muted  { background: rgba(255,255,255,0.06); color: #64748B; }
+
+  /* ── Typography ─────────────────────────────────────────────────────── */
+  .section-title { font-size: 1.25rem; font-weight: 700; color: #F1F5F9; letter-spacing: -0.01em; }
+  .label { font-size: 0.7rem; font-weight: 600; color: #64748B; text-transform: uppercase; letter-spacing: 0.08em; }
+
+  /* ── Stat Cells ──────────────────────────────────────────────────────── */
+  .stat-cell {
+    background-color: #16161f;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    border-radius: 10px;
+    padding: 16px;
+  }
+
+  /* ── Progress Bar ────────────────────────────────────────────────────── */
+  .progress-track { background-color: #16161f; border-radius: 99px; overflow: hidden; height: 6px; }
+  .progress-fill  { height: 100%; border-radius: 99px; background-color: #6366f1; transition: width 0.8s ease; }
+
+  /* ── Signal Cards ────────────────────────────────────────────────────── */
+  .signal-positive { border-left: 3px solid #10b981; background: rgba(16,185,129,0.05); }
+  .signal-negative { border-left: 3px solid #ef4444; background: rgba(239,68,68,0.05);  }
+  .signal-neutral  { border-left: 3px solid #6366f1; background: rgba(99,102,241,0.05); }
+
+  /* ── Verified Badge ──────────────────────────────────────────────────── */
+  .verified-badge   { color: #10b981; font-size: 0.7rem; font-weight: 600; letter-spacing: 0.05em; }
+  .partial-badge    { color: #f59e0b; font-size: 0.7rem; font-weight: 600; letter-spacing: 0.05em; }
+  .unverified-badge { color: #ef4444; font-size: 0.7rem; font-weight: 600; letter-spacing: 0.05em; }
+}
+
+@layer utilities {
+  /* NO glow effects, NO gradients per design spec */
+  .text-muted    { color: #64748B; }
+  .text-primary  { color: #F1F5F9; }
+  .text-brand    { color: #6366f1; }
+  .text-success  { color: #10b981; }
+  .text-warning  { color: #f59e0b; }
+  .text-danger   { color: #ef4444; }
+  .no-scrollbar  { -ms-overflow-style: none; scrollbar-width: none; }
+  .no-scrollbar::-webkit-scrollbar { display: none; }
+  .divider       { border-top: 1px solid rgba(255,255,255,0.06); }
+  /* Kept for legacy use in Landing/Marketing pages only */
+  .text-gradient { background: linear-gradient(135deg, #818cf8, #6366f1); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+}
